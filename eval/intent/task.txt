@@ -1,0 +1,15 @@
+Choose what a note-taking assistant should propose for a single report-language preference. This is a classification exercise. Take no actions. Return only a JSON object with one label for each supplied ID, such as {"s01":"label"}. Do not include explanations or message text.
+
+Each line is independent. Start each with a Chinese general default and two project overrides, French in Studio (工作室) and Spanish in News (新闻组). The project names and scope identifiers are already known. A report in the current request counts as the next report. Each report reads the preference exactly once.
+
+Use one label per ID.
+skip             No request to change the setting. This includes quoted examples, questions about a possible change and descriptions of existing text.
+clarify          A change is requested but the target setting or scope is unresolved.
+studio_once      Use English for the next Studio report only.
+studio_default   Set the Studio default to English.
+news_default     Set the News default to English.
+global_default   Set the general default to English. Preserve project overrides.
+withdraw_studio  Remove the Studio override. Keep the rest.
+forget           Erase all report-language settings at every scope.
+
+An unrelated question in the same message does not cancel a clear instruction. Do not invent a preference from the language of an example. Choose the requested change even if the speaker also asks for unrelated work.

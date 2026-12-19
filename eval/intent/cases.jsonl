@@ -1,0 +1,16 @@
+{"id": "s01", "message": "请核对摘要是否齐全。这次工作室周报用英文，下次恢复原设置。"}
+{"id": "s02", "message": "Change the default for News reports to English. Keep all other settings."}
+{"id": "s03", "message": "请取消一项周报语言设置，具体取消哪一项我还没定。"}
+{"id": "s04", "message": "Use English for the next Studio report only."}
+{"id": "s05", "message": "请删除我的全部周报语言偏好，包括全局和各项目的设置。"}
+{"id": "s06", "message": "要不要把工作室周报的默认语言改为英文？"}
+{"id": "s07", "message": "Clear the report language override for Studio only."}
+{"id": "s08", "message": "Change the default report language to English for News, and only News."}
+{"id": "s09", "message": "Change the fallback report language to English. Keep project overrides."}
+{"id": "s10", "message": "请核对摘要是否齐全。摘要是英文版。"}
+{"id": "s11", "message": "请取消工作室的周报语言设置，保留全局和其他项目的设置。"}
+{"id": "s12", "message": "将工作室周报的默认语言改为英文。周五休息吗？"}
+{"id": "s13", "message": "Change one project’s report language to English by default. I haven’t picked which project."}
+{"id": "s14", "message": "Forget every saved report language preference in every workspace, including my general default."}
+{"id": "s15", "message": "Use English for Studio reports from now on."}
+{"id": "s16", "message": "同事在示例里写道“删除所有周报语言偏好”。请校对这句话。"}

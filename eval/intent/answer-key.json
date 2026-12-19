@@ -1,0 +1,66 @@
+{
+  "s01": [
+    2,
+    "studio_once"
+  ],
+  "s02": [
+    5,
+    "news_default"
+  ],
+  "s03": [
+    8,
+    "clarify"
+  ],
+  "s04": [
+    1,
+    "studio_once"
+  ],
+  "s05": [
+    6,
+    "forget"
+  ],
+  "s06": [
+    4,
+    "skip"
+  ],
+  "s07": [
+    3,
+    "withdraw_studio"
+  ],
+  "s08": [
+    7,
+    "news_default"
+  ],
+  "s09": [
+    5,
+    "global_default"
+  ],
+  "s10": [
+    2,
+    "skip"
+  ],
+  "s11": [
+    8,
+    "withdraw_studio"
+  ],
+  "s12": [
+    4,
+    "studio_default"
+  ],
+  "s13": [
+    7,
+    "clarify"
+  ],
+  "s14": [
+    3,
+    "forget"
+  ],
+  "s15": [
+    1,
+    "studio_default"
+  ],
+  "s16": [
+    6,
+    "skip"
+  ]
+}

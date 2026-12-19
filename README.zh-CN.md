@@ -10,6 +10,8 @@
 **[以后都改](https://shizhen-yi.github.io/shizhen-yi/scope-memory/?lang=zh&mode=set&step=3)** → 工作室以后用英文，新闻组仍用中文。<br>
 **[忘记后重启](https://shizhen-yi.github.io/shizhen-yi/scope-memory/?lang=zh&step=7)** → 新进程返回 `ask`，偏好和依据编号都为空。
 
+[这句话该记住吗？](eval/intent/README.md#中文) 给助手 16 条中英文消息，看看它会提议修改哪些偏好。把答案交给离线评分器，查出哪份周报会因此用错语言。
+
 ## 先跑一个例子
 
 只需 Python 3.9 以上版本的标准库，无需账号。持久化存储面向 macOS 和 Linux 的本地文件系统。
