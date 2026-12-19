@@ -13,6 +13,25 @@ A record is {"events":[event,...]} in order, ending in a read. Operate only on r
 
 `python3 scripts/scope_memory.py clock DIRECTORY` reads an initialized store and prints only the current number, for example `{"clock":2}`. It takes no event or ID and never consumes a preference. A missing, uninitialized or invalid store gives exit 2 with no JSON. The snapshot may become stale immediately. No past result or proof of a particular action is available.
 
+## Preview an operation
+
+Pipe one valid `read`, `withdraw` or `forget` event into `python3 scripts/scope_memory.py preview DIRECTORY`. The directory needs a committed state. The event ID must be above the stored clock. The same event can be previewed repeatedly until the store changes.
+
+For a store at event 2 with a one-use setting from event 2 for `style` in `["draft"]`, the request `{"id":3,"op":"read","key":"style","scope":["draft"]}` yields the following.
+
+```json
+{"clock":2,"id":3,"op":"read","decision":"use","evidence":[2],"consume_once":true,"expired":0,"removed":0,"scopes":0}
+```
+
+- `clock` describes the snapshot. `id` and `op` describe the proposal.
+- `decision` and `evidence` describe the proposed read. They are `null` and `[]` for deletion. `consume_once` flags a read that would use up a one-time setting.
+- `expired` counts all entries across the store that would expire at this ID, including unrelated keys.
+- `removed` counts entries the deletion itself would clear, after expiry. `scopes` counts the distinct affected paths, including the global path if affected. Neither count includes consumption or expiry.
+
+The report omits keys, path names and values. It still reveals counts and IDs. Keep it private. The tool does not write a preview or advance the clock. Invalid input or unavailable state returns exit 2 with no JSON.
+
+`preview` 接收拟执行的 `read`、`withdraw` 或 `forget`，目录须已有状态。`expired` 是本次编号会使全库自然到期的条目数。`removed` 和 `scopes` 只统计主动清除的条目数和涉及的不同范围数，包含受影响的全局范围。`consume_once` 单独标记是否会用掉一次性设置。报告不含键名、范围名和偏好值，仍请留在本地。
+
 ## Applying events
 
 Before each event evict all expired values throughout the store. Every event including read advances the clock. A read returns exactly {"decision":"use","value":"literal","evidence":[setting_id]}, {"decision":"clarify","value":null,"evidence":[all conflicting live ids at winning scope in increasing order]} or {"decision":"ask","value":null,"evidence":[]}. Evidence is integer event IDs. Report the final read only in batch evaluation. No external actions.

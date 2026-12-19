@@ -41,6 +41,9 @@ scope_memory_demo() { python3 scripts/scope_memory.py apply "$store"; }
 echo '{"id":1,"op":"set","key":"style","scope":[],"value":"简短"}' | scope_memory_demo
 echo '{"id":2,"op":"once","key":"style","scope":["draft"],"value":"详细"}' | scope_memory_demo
 python3 scripts/scope_memory.py clock "$store"
+echo '{"id":3,"op":"read","key":"style","scope":["draft"]}' | python3 scripts/scope_memory.py preview "$store"
+echo '{"id":3,"op":"withdraw","key":"style","scope":["draft"]}' | python3 scripts/scope_memory.py preview "$store"
+echo '{"id":3,"op":"forget","key":"style"}' | python3 scripts/scope_memory.py preview "$store"
 python3 scripts/scope_memory.py clock "$store"
 echo '{"id":3,"op":"read","key":"style","scope":["draft"]}' | scope_memory_demo
 python3 scripts/scope_memory.py clock "$store"
@@ -48,6 +51,8 @@ echo '{"id":4,"op":"read","key":"style","scope":["draft"]}' | scope_memory_demo
 echo '{"id":5,"op":"forget","key":"style"}' | scope_memory_demo
 echo '{"id":6,"op":"read","key":"style","scope":["draft"]}' | scope_memory_demo
 ```
+
+**第 3 步到底会动哪几条？** 三次 `preview` 在同一份记录上比较不同操作。读取会用掉一次性设置。`withdraw` 只清除草稿范围的那一条。`forget` 连全局默认也会清掉，共两条、两个范围。示例在第 3 步只执行读取。[查看输出字段](skills/scope-memory/format.md#preview-an-operation)。
 
 **查一下进度，会把“仅这一次”用掉吗？** 连续两次运行 `clock` 都返回 `{"clock":2}`，第 3 次事件仍能读到“详细”。再查编号会得到 `{"clock":3}`。如果读取的回执丢了，单凭编号无法确定是哪次操作生效，也找不回已经用掉的设置。先核实情况再决定是否重试。[按两个按钮试一试](https://shizhen-yi.github.io/shizhen-yi/scope-memory/?lang=zh#clock)。
 

@@ -2,7 +2,7 @@
 name: scope-memory
 description: Track explicit user preferences across projects and topics. Handle one-time exceptions, corrections, expiry, conflicts, withdrawals and forgetting with a local Python store. 记住、纠正或忘记偏好，隔离项目与临时要求。
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Scope Memory
@@ -30,6 +30,14 @@ For a persistent store, pass one JSON event on standard input to `python3 script
 To inspect progress, run `python3 scripts/scope_memory.py clock DIRECTORY` against an existing store. This reads the current ID without exposing a preference, advancing the clock or consuming a one-time setting. A number alone does not identify the committed operation, prove its effect elsewhere or permit a retry. Stop if the store is unavailable.
 
 检查编号请用 `clock`。普通 `read` 可能会消耗一次性设置，不能用它来探测进度。编号不能代替操作回执。
+
+## Preview the impact
+
+For an existing store, pipe a proposed `read`, `withdraw` or `forget` event to `python3 scripts/scope_memory.py preview DIRECTORY`. It reports [counts and evidence IDs](format.md#preview-an-operation) without changing the store or showing preference values. Check `consume_once` before a diagnostic read. Compare `removed` and `scopes` before acting on an ambiguous deletion request. Explain the difference and clarify intent if necessary.
+
+A preview cannot grant permission, reserve an event ID or recover an earlier answer. Use `apply` separately for an authorized operation. For an immediate check use the next consecutive ID and reuse the exact event if approved. Stop if it is stale.
+
+`preview` 只试算。检查一次性偏好看 `consume_once`。删除前分清当前范围和全部范围，分别查看 `removed` 与 `scopes`。未获得明确的删除指令就不要执行。
 
 ## Use the result
 

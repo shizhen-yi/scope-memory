@@ -41,6 +41,9 @@ scope_memory_demo() { python3 scripts/scope_memory.py apply "$store"; }
 echo '{"id":1,"op":"set","key":"style","scope":[],"value":"brief"}' | scope_memory_demo
 echo '{"id":2,"op":"once","key":"style","scope":["draft"],"value":"detailed"}' | scope_memory_demo
 python3 scripts/scope_memory.py clock "$store"
+echo '{"id":3,"op":"read","key":"style","scope":["draft"]}' | python3 scripts/scope_memory.py preview "$store"
+echo '{"id":3,"op":"withdraw","key":"style","scope":["draft"]}' | python3 scripts/scope_memory.py preview "$store"
+echo '{"id":3,"op":"forget","key":"style"}' | python3 scripts/scope_memory.py preview "$store"
 python3 scripts/scope_memory.py clock "$store"
 echo '{"id":3,"op":"read","key":"style","scope":["draft"]}' | scope_memory_demo
 python3 scripts/scope_memory.py clock "$store"
@@ -48,6 +51,8 @@ echo '{"id":4,"op":"read","key":"style","scope":["draft"]}' | scope_memory_demo
 echo '{"id":5,"op":"forget","key":"style"}' | scope_memory_demo
 echo '{"id":6,"op":"read","key":"style","scope":["draft"]}' | scope_memory_demo
 ```
+
+**What would event 3 do?** The three `preview` calls compare alternatives at the same clock. Reading would use the one-time setting. Withdrawing would remove only that entry. Forgetting would clear both the draft override and the global default. The example commits only the read at event 3. [See the report fields](skills/scope-memory/format.md#preview-an-operation).
 
 **Did the last read use up “just once”?** The two `clock` calls both return `{"clock":2}`. They leave the exception for read 3. The next inspection returns `{"clock":3}`. If that read's reply went missing, the number alone cannot tell you which operation committed or reproduce the answer. Stop and check before retrying. [Try the two buttons](https://shizhen-yi.github.io/shizhen-yi/scope-memory/?lang=en#clock).
 

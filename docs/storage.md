@@ -10,6 +10,12 @@ The only steady-state file is `state.json`, plain text with mode `0600`. It cont
 
 Every event advances a caller-assigned clock. The safe next ID is greater than the current clock. A read can expire entries or consume a one-time setting. If two calls propose the same ID, at most one can commit. A rejected update never authorizes reissuing the request under another ID. If a read result is lost after the replacement, there is no historical receipt to recover that one-time value. Ask the user before trying again.
 
+## Preview before committing
+
+[Preview an operation](../skills/scope-memory/format.md#preview-an-operation) to distinguish one-time consumption, expiry and intentional removal. The CLI locks the directory while it reads a snapshot and runs the same transition logic on that snapshot in memory. It never writes the result or removes abandoned temporary files. It cannot recover lost receipts.
+
+A preview releases its lock before a later `apply`. For an immediate decision use the next consecutive ID. If the stored clock is 9, preview ID 10 and check the report shows clock 9. Apply exactly that same event only if authorized. A concurrent write will make 10 stale. With a jump to 15, a write at 12 could change the outcome while 15 remains valid. A preview does not reserve anything.
+
 ## Inspect progress without reading a preference
 
 From the installed Skill directory, run `python3 scripts/scope_memory.py clock "$store"` with the existing store path. After event 2 this prints `{"clock":2}`, even if a one-time preference is waiting. No event is applied. The command takes the same directory lock as a writer and validates the committed state. It leaves matching temporary files alone. It does not create a directory or file, advance expiry, return preferences or recover past results. A missing, empty or invalid store gives exit 2 and no standard output.

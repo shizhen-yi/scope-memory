@@ -229,17 +229,59 @@ def apply_event(raw_directory):
         sys.stdout.write(_dump(result) + "\n")
 
 
-def show_clock(raw_directory):
-    """Inspect an existing state without applying an event or revealing a key."""
+def snapshot(raw_directory):
+    """Read a committed snapshot under the same lock as apply, without writing."""
     directory = _safe_directory(raw_directory, create=False)
     fd = _locked(directory)
     try:
         _check_files(directory)
-        state = _read_state(directory / "state.json", required=True)
+        return _read_state(directory / "state.json", required=True)
     finally:
         fcntl.flock(fd, fcntl.LOCK_UN)
         os.close(fd)
+
+
+def show_clock(raw_directory):
+    state = snapshot(raw_directory)
     sys.stdout.write(_dump({"clock": state["clock"]}) + "\n")
+
+
+def preview(raw_directory):
+    """Simulate an existing operation. Expose counts and IDs, never stored text."""
+    event = _read_event()
+    op = event["op"]
+    if op not in ("read", "withdraw", "forget"):
+        raise EventInputError("Preview accepts only read, withdraw or forget.")
+    state = snapshot(raw_directory)
+    future, result = step(state, event)
+    # Compare before and after the real transition. Expiry affects the whole
+    # store and should never be reported as a deletion requested by the caller.
+    remaining = {entry["id"] for entry in future["entries"]}
+    expired = removed = 0
+    scopes = set()
+    consumed = False
+    for entry in state["entries"]:
+        if entry["id"] in remaining:
+            continue
+        if "until" in entry and entry["until"] <= event["id"]:
+            expired += 1
+        elif op == "read":
+            consumed = True
+        else:
+            removed += 1
+            scopes.add(tuple(entry["scope"]))
+    report = {
+        "clock": state["clock"],
+        "id": event["id"],
+        "op": op,
+        "decision": result["decision"] if result else None,
+        "evidence": result["evidence"] if result else [],
+        "consume_once": consumed,
+        "expired": expired,
+        "removed": removed,
+        "scopes": len(scopes),
+    }
+    sys.stdout.write(_dump(report) + "\n")
 
 
 def main(argv=None):
@@ -253,12 +295,18 @@ def main(argv=None):
         "clock", help="print the last event ID without consuming a preference"
     )
     clock_parser.add_argument("directory", type=Path)
+    preview_parser = commands.add_parser(
+        "preview", help="show the impact of a proposed read, withdraw or forget on stdin"
+    )
+    preview_parser.add_argument("directory", type=Path)
     args = parser.parse_args(argv)
     try:
         if args.command == "replay":
             replay(args.input)
         elif args.command == "clock":
             show_clock(args.directory)
+        elif args.command == "preview":
+            preview(args.directory)
         else:
             apply_event(args.directory)
         return 0
