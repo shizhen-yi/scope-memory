@@ -2,7 +2,7 @@
 name: scope-memory
 description: Track explicit user preferences across projects and topics. Handle one-time exceptions, corrections, expiry, conflicts, withdrawals and forgetting with a local Python store. 记住、纠正或忘记偏好，隔离项目与临时要求。
 metadata:
-  version: "1.0.1"
+  version: "1.1.0"
 ---
 
 # Scope Memory
@@ -26,6 +26,10 @@ python3 scripts/scope_memory.py replay examples/demo.json
 ```
 
 For a persistent store, pass one JSON event on standard input to `python3 scripts/scope_memory.py apply DIRECTORY`. Choose a new private directory outside synced workspaces on macOS or Linux. Keep the same directory between calls. The parent must already exist. The caller supplies the next ID, including for reads. Do not save the entire transcript as an event log.
+
+To inspect progress, run `python3 scripts/scope_memory.py clock DIRECTORY` against an existing store. This reads the current ID without exposing a preference, advancing the clock or consuming a one-time setting. A number alone does not identify the committed operation, prove its effect elsewhere or permit a retry. Stop if the store is unavailable.
+
+检查编号请用 `clock`。普通 `read` 可能会消耗一次性设置，不能用它来探测进度。编号不能代替操作回执。
 
 ## Use the result
 

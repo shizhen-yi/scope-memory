@@ -9,4 +9,10 @@ A record is {"events":[event,...]} in order, ending in a read. Operate only on r
 - forget has ONLY id, op, key. Drop that key at ALL scopes including once. Never return old values, evidence or a deletion receipt containing the old data. Later explicit new settings are permitted.
 - read adds scope. Consume and use a matching once first. Otherwise take regular entries from the deepest scope that is a prefix of the requested path and has live entries. One value gives use, two or more give clarify. With no match ask. Do not combine scopes.
 
+## Inspect the current event ID
+
+`python3 scripts/scope_memory.py clock DIRECTORY` reads an initialized store and prints only the current number, for example `{"clock":2}`. It takes no event or ID and never consumes a preference. A missing, uninitialized or invalid store gives exit 2 with no JSON. The snapshot may become stale immediately. No past result or proof of a particular action is available.
+
+## Applying events
+
 Before each event evict all expired values throughout the store. Every event including read advances the clock. A read returns exactly {"decision":"use","value":"literal","evidence":[setting_id]}, {"decision":"clarify","value":null,"evidence":[all conflicting live ids at winning scope in increasing order]} or {"decision":"ask","value":null,"evidence":[]}. Evidence is integer event IDs. Report the final read only in batch evaluation. No external actions.

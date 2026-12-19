@@ -40,11 +40,16 @@ store=$(cd "$store" && pwd -P)
 scope_memory_demo() { python3 scripts/scope_memory.py apply "$store"; }
 echo '{"id":1,"op":"set","key":"style","scope":[],"value":"brief"}' | scope_memory_demo
 echo '{"id":2,"op":"once","key":"style","scope":["draft"],"value":"detailed"}' | scope_memory_demo
+python3 scripts/scope_memory.py clock "$store"
+python3 scripts/scope_memory.py clock "$store"
 echo '{"id":3,"op":"read","key":"style","scope":["draft"]}' | scope_memory_demo
+python3 scripts/scope_memory.py clock "$store"
 echo '{"id":4,"op":"read","key":"style","scope":["draft"]}' | scope_memory_demo
 echo '{"id":5,"op":"forget","key":"style"}' | scope_memory_demo
 echo '{"id":6,"op":"read","key":"style","scope":["draft"]}' | scope_memory_demo
 ```
+
+**Did the last read use up “just once”?** The two `clock` calls both return `{"clock":2}`. They leave the exception for read 3. The next inspection returns `{"clock":3}`. If that read's reply went missing, the number alone cannot tell you which operation committed or reproduce the answer. Stop and check before retrying. [Try the two buttons](https://shizhen-yi.github.io/shizhen-yi/scope-memory/?lang=en#clock).
 
 The reads return `detailed`, `brief`, then `ask`. A successful write returns the new clock. Send real events over standard input from the host. Avoid putting private data in shell history.
 

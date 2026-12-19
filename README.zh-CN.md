@@ -40,11 +40,16 @@ store=$(cd "$store" && pwd -P)
 scope_memory_demo() { python3 scripts/scope_memory.py apply "$store"; }
 echo '{"id":1,"op":"set","key":"style","scope":[],"value":"简短"}' | scope_memory_demo
 echo '{"id":2,"op":"once","key":"style","scope":["draft"],"value":"详细"}' | scope_memory_demo
+python3 scripts/scope_memory.py clock "$store"
+python3 scripts/scope_memory.py clock "$store"
 echo '{"id":3,"op":"read","key":"style","scope":["draft"]}' | scope_memory_demo
+python3 scripts/scope_memory.py clock "$store"
 echo '{"id":4,"op":"read","key":"style","scope":["draft"]}' | scope_memory_demo
 echo '{"id":5,"op":"forget","key":"style"}' | scope_memory_demo
 echo '{"id":6,"op":"read","key":"style","scope":["draft"]}' | scope_memory_demo
 ```
+
+**查一下进度，会把“仅这一次”用掉吗？** 连续两次运行 `clock` 都返回 `{"clock":2}`，第 3 次事件仍能读到“详细”。再查编号会得到 `{"clock":3}`。如果读取的回执丢了，单凭编号无法确定是哪次操作生效，也找不回已经用掉的设置。先核实情况再决定是否重试。[按两个按钮试一试](https://shizhen-yi.github.io/shizhen-yi/scope-memory/?lang=zh#clock)。
 
 三次读取依次得到“详细”“简短”和 `ask`。写入成功会返回新的时钟编号。接入真实应用时，由宿主通过标准输入传入事件，避免把私人内容写进命令历史。
 

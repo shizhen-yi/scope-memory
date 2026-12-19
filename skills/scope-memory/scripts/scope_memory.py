@@ -100,14 +100,15 @@ def _read_event():
     return event
 
 
-def _safe_directory(raw):
+def _safe_directory(raw, *, create=True):
     path = Path(raw)
     for ancestor in (path, *path.parents):
         if ancestor.is_symlink():
             raise ValueError("symlink path")
     if path.exists() and (path.is_symlink() or not path.is_dir()):
         raise ValueError("invalid directory")
-    path.mkdir(mode=0o700, parents=False, exist_ok=True)
+    if create:
+        path.mkdir(mode=0o700, parents=False, exist_ok=True)
     if path.is_symlink():
         raise ValueError("invalid directory")
     if path.stat().st_mode & 0o077:
@@ -118,8 +119,7 @@ def _safe_directory(raw):
 
 
 def _check_files(directory):
-    # Run only while holding the writer lock. Never remove a file in an
-    # unrelated directory, or another writer's in-flight replacement.
+    # Inspect under the store lock. Only a committing writer removes leftovers.
     pending = []
     for f in directory.iterdir():
         if f.is_symlink() or not f.is_file():
@@ -137,8 +137,8 @@ def _check_files(directory):
     return pending
 
 
-def _read_state(path):
-    if not path.exists():
+def _read_state(path, *, required=False):
+    if not required and not path.exists():
         return empty()
     with path.open("r", encoding="utf-8") as handle:
         state = _read_json(handle)
@@ -229,6 +229,19 @@ def apply_event(raw_directory):
         sys.stdout.write(_dump(result) + "\n")
 
 
+def show_clock(raw_directory):
+    """Inspect an existing state without applying an event or revealing a key."""
+    directory = _safe_directory(raw_directory, create=False)
+    fd = _locked(directory)
+    try:
+        _check_files(directory)
+        state = _read_state(directory / "state.json", required=True)
+    finally:
+        fcntl.flock(fd, fcntl.LOCK_UN)
+        os.close(fd)
+    sys.stdout.write(_dump({"clock": state["clock"]}) + "\n")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(add_help=True)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -236,10 +249,16 @@ def main(argv=None):
     replay_parser.add_argument("input", type=Path)
     apply_parser = commands.add_parser("apply")
     apply_parser.add_argument("directory", type=Path)
+    clock_parser = commands.add_parser(
+        "clock", help="print the last event ID without consuming a preference"
+    )
+    clock_parser.add_argument("directory", type=Path)
     args = parser.parse_args(argv)
     try:
         if args.command == "replay":
             replay(args.input)
+        elif args.command == "clock":
+            show_clock(args.directory)
         else:
             apply_event(args.directory)
         return 0
