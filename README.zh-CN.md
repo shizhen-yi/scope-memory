@@ -50,6 +50,17 @@ echo '{"id":6,"op":"read","key":"style","scope":["draft"]}' | scope_memory_demo
 
 ## 交给 Agent 使用
 
+**只装在当前项目。** 先查看[将要安装的文件](skills/scope-memory/)。如果电脑有 Node.js 和 Python，在一个新项目的根目录用 [Skills CLI](https://github.com/vercel-labs/skills) 联网安装，再离线回放。结果应为 `Chinese`，依据是 `[1]`。
+
+```sh
+npx skills@1.11.0 add shizhen-yi/scope-memory --skill scope-memory --project --agent codex --copy --no-telemetry
+python3 .agents/skills/scope-memory/scripts/scope_memory.py replay .agents/skills/scope-memory/examples/demo.json
+```
+
+**项目先约定代号。** 例如把“客户项目”定为 `client-project`，它的周报就用 `["client-project","weekly"]`。键名和每段代号都区分大小写，长度 1 至 48 个字符，只用英文字母、数字、`_` 或 `-`。偏好内容可以用中文。代号不确定时先问清楚，填成 `[]` 会让规则对所有项目生效。
+
+**手动安装。**
+
 把 [skills/scope-memory](skills/scope-memory/) 整个目录复制到新的 `~/.codex/skills/scope-memory`，或[核对 ZIP 校验码](docs/SHA256SUMS.txt)后解压到该目录。确保 `SKILL.md` 在目录第一层。加载[指令](skills/scope-memory/SKILL.md)后可以这样试。
 
 > 用 $scope-memory 回放虚构的周报样例，告诉我第 4 次操作采用了哪条依据。这次不要创建持久存储。

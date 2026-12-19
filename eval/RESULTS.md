@@ -6,6 +6,10 @@
 
 **两组满分，一组 7 分。** 只留最后一次写入的组有 13 次明明有可用偏好却又提问，一次在应当澄清时擅自选了值。其余三次把“存在冲突”判成了“没有记忆”。这次比较没有显示准确率高于完整对话，也不能证明节省上下文或费用。
 
+The scores below belong to [v1.0.0](data/scope-memory-1.0.0.zip). Replay verifies the original files against [the frozen hashes](data/freeze.json), rebuilds the recorded prompts and compares the current CLI against that version on all 24 cases. It makes no new model calls.
+
+下表记录的是 v1.0.0 的盲测。离线回放会核对原文件，重建当时的提示词，再逐题比较新旧脚本的结果。没有重新调用模型评分。
+
 | Input strategy | Exact replies | Both variants correct | Wrong use | Valid preference missed | User message bytes |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Full synthetic history | 24/24 | 12/12 | 0 | 0 | 84,914 |

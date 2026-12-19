@@ -1,6 +1,8 @@
 """Validate frozen fixtures, reconstruct all user prompts, re-grade, then unmask."""
 
 import sys
+from unittest.mock import patch
+from zipfile import ZipFile
 import json
 import hashlib
 import tempfile
@@ -10,6 +12,7 @@ from collections import Counter
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "eval/data"
 sys.path.insert(0, str(ROOT / "eval"))
+import prompts
 from prompts import helper, prompt, ARMS
 from reference import reference
 from score import grade
@@ -26,8 +29,30 @@ def sha(payload):
 def verify():
     if not __debug__:
         raise RuntimeError("Run with assertions enabled")
-    for name, digest in load("freeze").items():
-        assert sha((ROOT / name).read_bytes()) == digest, name
+    # The original user messages included the full Skill instructions.
+    # Reconstruct those exact bytes even when the shipping Skill changes.
+    archive = DATA / "scope-memory-1.0.0.zip"
+    assert sha(archive.read_bytes()) == "0053ce9260a574937d6736745bb2e96519c466b06d16d0b4b507fbc6f4d1e4c8"
+    with tempfile.TemporaryDirectory() as directory, ZipFile(archive) as snapshot:
+        skill = Path(directory) / "scope-memory"
+        for name, digest in load("freeze").items():
+            if name.startswith("skills/scope-memory/"):
+                member = name.split("/", 2)[2]
+                data = snapshot.read(member)
+                assert sha(data) == digest, name
+                path = skill / member
+                assert path.resolve().is_relative_to(skill.resolve())
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(data)
+            else:
+                assert sha((ROOT / name).read_bytes()) == digest, name
+        with patch.object(prompts, "SKILL", skill), patch.object(
+            prompts, "CLI", skill / "scripts/scope_memory.py"
+        ):
+            return verify_study()
+
+
+def verify_study():
     questions, gold, rows = load("questions"), load("gold"), load("masked")
     assert (
         set(gold)
@@ -61,6 +86,11 @@ def verify():
             arm = keys[tag]["arm"]
             assert k not in grouped[arm]
             local = helper(item, Path(d) / "input.json") if arm == "scoped" else None
+            if arm == "scoped":
+                # Compare today's executable with the historical one on each case.
+                current = ROOT / "skills/scope-memory/scripts/scope_memory.py"
+                with patch.object(prompts, "CLI", current):
+                    assert helper(item, Path(d) / "current.json") == local, k
             message = prompt(item, arm, local).encode()
             assert sha(message) == keys[tag]["prompt"]
             try:
@@ -102,4 +132,5 @@ if __name__ == "__main__":
         print(
             f"{arm:7} {x['pass']:2}/24 exact  {x['pairs']:2}/12 pairs  {x['wrong_use']} wrong uses"
         )
+    print("Current CLI agrees with the frozen CLI on all 24 cases.")
     print("Verified 72 user prompts, replies and grades.")

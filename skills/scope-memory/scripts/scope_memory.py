@@ -16,11 +16,22 @@ except ImportError:  # pragma: no cover - this package targets POSIX workstation
     fcntl = None
 
 sys.dont_write_bytecode = True
-from memory_core import empty, step, validate_state
+from memory_core import IDENT, OPS, empty, step, validate_state
 
 
 class DuplicateKey(ValueError):
     pass
+
+
+class EventInputError(ValueError):
+    """Fixed diagnostics for event data. Never echo values or store paths."""
+
+
+SCOPE_HINT = (
+    'Invalid scope. Use [] for a global rule or one or two IDs, e.g. '
+    '["client-project","weekly"]. Each ID needs 1-48 ASCII letters, digits, _ or -. '
+    '中文项目请先约定固定的英文或数字代号。'
+)
 
 
 def _pairs(pairs):
@@ -58,6 +69,35 @@ def _read_json(stream):
 
 def _dump(value):
     return json.dumps(value, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+
+
+def _check_event(event):
+    if not isinstance(event, dict):
+        raise EventInputError("Expected one JSON event object.")
+    op = event.get("op")
+    if isinstance(op, str) and op in OPS and op != "forget":
+        scope = event.get("scope")
+        if not isinstance(scope, list) or len(scope) > 2 or any(
+            not isinstance(item, str) or not IDENT.fullmatch(item) for item in scope
+        ):
+            raise EventInputError(SCOPE_HINT)
+    if op == "forget" and "scope" in event:
+        raise EventInputError(
+            "Forget affects every scope for a key. Use withdraw for a single scope."
+        )
+    try:
+        step(empty(), event)
+    except (ValueError, TypeError, RecursionError):
+        raise EventInputError("Check id, op, key, scope and value fields.") from None
+
+
+def _read_event():
+    try:
+        event = _read_json(sys.stdin)
+    except (OSError, ValueError, TypeError, RecursionError):
+        raise EventInputError("Expected one JSON event object.") from None
+    _check_event(event)
+    return event
 
 
 def _safe_directory(raw):
@@ -157,6 +197,7 @@ def replay(path):
     state = empty()
     output = None
     for event in events:
+        _check_event(event)
         state, result = step(state, event)
         if result is not None:
             output = result
@@ -168,10 +209,7 @@ def replay(path):
 
 
 def apply_event(raw_directory):
-    event = _read_json(sys.stdin)
-    if not isinstance(event, dict):
-        raise ValueError("invalid event")
-    step(empty(), event)  # reject malformed input before creating a store
+    event = _read_event()  # reject malformed input before touching the store
     directory = _safe_directory(raw_directory)
     fd = _locked(directory)
     try:
@@ -205,6 +243,9 @@ def main(argv=None):
         else:
             apply_event(args.directory)
         return 0
+    except EventInputError as error:
+        print(str(error), file=sys.stderr)
+        return 2
     except (OSError, ValueError, TypeError, json.JSONDecodeError, RecursionError):
         print("invalid memory input or unavailable local state", file=sys.stderr)
         return 2

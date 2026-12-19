@@ -50,6 +50,17 @@ The reads return `detailed`, `brief`, then `ask`. A successful write returns the
 
 ## Give an agent the Skill
 
+**Project only.** From a fresh project with Node.js and Python, review [the files](skills/scope-memory/) and use the [Skills CLI](https://github.com/vercel-labs/skills). Installation needs the network. The replay runs offline and should return `Chinese` with evidence `[1]`.
+
+```sh
+npx skills@1.11.0 add shizhen-yi/scope-memory --skill scope-memory --project --agent codex --copy --no-telemetry
+python3 .agents/skills/scope-memory/scripts/scope_memory.py replay .agents/skills/scope-memory/examples/demo.json
+```
+
+**Name each project once.** For a project displayed as “客户项目”, agree on a stable ID like `client-project`. Use `["client-project","weekly"]` for its weekly reports. The key and each ID take 1–48 ASCII letters, digits, `_` or `-`. Case matters. Values may contain Chinese. Never substitute `[]` for an unknown ID. It applies globally.
+
+**Manual installation.**
+
 Copy [skills/scope-memory](skills/scope-memory/) to a new `~/.codex/skills/scope-memory` directory, or [verify the ZIP](docs/SHA256SUMS.txt) and extract into that directory. Keep `SKILL.md` at the top of the folder. Try this request with the [instructions](skills/scope-memory/SKILL.md) loaded.
 
 > Use $scope-memory to replay the fictional report. Show which event determined the fourth response. Do not create a persistent store.
