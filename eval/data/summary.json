@@ -1,0 +1,29 @@
+{
+  "full": {
+    "decision": 24,
+    "extra_questions": 0,
+    "input_bytes": 84914,
+    "missed": 0,
+    "pairs": 12,
+    "pass": 24,
+    "wrong_use": 0
+  },
+  "last": {
+    "decision": 7,
+    "extra_questions": 13,
+    "input_bytes": 70954,
+    "missed": 13,
+    "pairs": 0,
+    "pass": 7,
+    "wrong_use": 1
+  },
+  "scoped": {
+    "decision": 24,
+    "extra_questions": 0,
+    "input_bytes": 155509,
+    "missed": 0,
+    "pairs": 12,
+    "pass": 24,
+    "wrong_use": 0
+  }
+}

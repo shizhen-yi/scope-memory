@@ -1,0 +1,8 @@
+{
+  "events": [
+    {"id": 1, "op": "set", "key": "report_language", "scope": [], "value": "Chinese"},
+    {"id": 2, "op": "once", "key": "report_language", "scope": ["studio", "client"], "value": "English"},
+    {"id": 3, "op": "read", "key": "report_language", "scope": ["studio", "client"]},
+    {"id": 4, "op": "read", "key": "report_language", "scope": ["studio", "client"]}
+  ]
+}

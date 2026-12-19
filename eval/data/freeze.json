@@ -1,0 +1,19 @@
+{
+  "eval/data/gold.json": "b82265c0f21bdc746b87ef91e06f398536245752a550d3191e45af7ce79b2aa8",
+  "eval/data/questions.json": "417d3524d99df119d7d152517ba0b4795b14d20d3f08caccda22b1bc75d39ba3",
+  "eval/prompts.py": "f036a9d50a44c259f1ef6ca8c3dce8d87992e6c6a1c54a8528e62d0f135f58ce",
+  "eval/protocol.md": "fa58b91ad0623a203d9a91fa5baeb1cbf42d603a961b755fa662a868735e1960",
+  "eval/reference.py": "73e1fc235ee40a8d7f18efabceb7c746c05059abddca8d1573cb0b9126d43018",
+  "eval/score.py": "50f5ee485477e04c55305b04edbd49d365489126ed5d7e5f6976afca41e3faff",
+  "skills/scope-memory/LICENSE.txt": "01865203ae43ac005f0158c35923dd68b37d3d92aebe7d91321efb07e982bf34",
+  "skills/scope-memory/SKILL.md": "a19497866a10cb6be4610d2370694ba0a2adfa648b237f148fdde24db7a88583",
+  "skills/scope-memory/agents/openai.yaml": "c86730fff524d9494746394a6aa5ced40dd24463eb0def0db027dc9b7beabfd3",
+  "skills/scope-memory/examples/demo.json": "4496ae137bbc38d8512044b54d005dfa7f5f2cc5af5e50705a30dc1e9493a062",
+  "skills/scope-memory/format.md": "cb69aa4f00924016c288c8598813a0db1b9091a88272333b8302a0bc6e41f6e5",
+  "skills/scope-memory/scripts/memory_core.py": "47c42faac14de32a64f178cd03cb64b43e37582cc305c2253c88828ddbd0896a",
+  "skills/scope-memory/scripts/scope_memory.py": "d5c30c13e770b1b262b2a38ac2f9182b389bc54253a952530c5ae2b145a8cd7d",
+  "tests/test_cli.py": "8591bc1c96f7b55dc82c0e1487ac788b4a3a5a5c29a9668bc55df15fdc89e0d8",
+  "tests/test_core.py": "96acf2d41113f2ae1e90100498203083e2a7074a9ac82a794da0ee48f749abe1",
+  "tests/test_crosscheck.py": "1b14397631d4ffe1d2c2bfae3b3f6b4d006ee7c8abe8c87998d95fbbbabf4da9",
+  "tests/test_restart.py": "eefeb56db5db6d3e0b8e57c9e24e91ec55a15b37e4bb2ca8ba8cc9fd8dd76b35"
+}

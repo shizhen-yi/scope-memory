@@ -1,0 +1,2167 @@
+{
+  "01A": {
+    "events": [
+      {
+        "id": 1,
+        "key": "tone",
+        "op": "set",
+        "scope": [],
+        "value": "口语"
+      },
+      {
+        "id": 2,
+        "key": "tone",
+        "op": "set",
+        "scope": [
+          "studio",
+          "cover"
+        ],
+        "value": "简洁"
+      },
+      {
+        "id": 3,
+        "key": "tone",
+        "op": "once",
+        "scope": [
+          "studio"
+        ],
+        "value": "温和"
+      },
+      {
+        "id": 4,
+        "key": "tone",
+        "op": "read",
+        "scope": [
+          "studio"
+        ]
+      },
+      {
+        "id": 5,
+        "key": "tone",
+        "op": "set",
+        "scope": [
+          "studio",
+          "notes"
+        ],
+        "value": "简体笔记"
+      },
+      {
+        "id": 6,
+        "key": "tone",
+        "op": "set",
+        "scope": [
+          "board"
+        ],
+        "value": "双语"
+      },
+      {
+        "id": 7,
+        "op": "set",
+        "key": "tone",
+        "scope": [],
+        "value": "简洁中文"
+      },
+      {
+        "id": 8,
+        "op": "set",
+        "key": "tone",
+        "scope": [
+          "studio"
+        ],
+        "value": "正式中文"
+      },
+      {
+        "id": 9,
+        "key": "tone",
+        "op": "set",
+        "scope": [
+          "sibling",
+          "archive"
+        ],
+        "value": "团队专用"
+      },
+      {
+        "id": 10,
+        "key": "density",
+        "op": "set",
+        "scope": [],
+        "value": "紧凑"
+      },
+      {
+        "id": 11,
+        "key": "tone",
+        "op": "read",
+        "scope": [
+          "sibling",
+          "archive"
+        ]
+      },
+      {
+        "id": 12,
+        "op": "read",
+        "key": "tone",
+        "scope": [
+          "studio"
+        ]
+      }
+    ]
+  },
+  "01B": {
+    "events": [
+      {
+        "id": 1,
+        "key": "tone",
+        "op": "set",
+        "scope": [],
+        "value": "口语"
+      },
+      {
+        "id": 2,
+        "key": "tone",
+        "op": "set",
+        "scope": [
+          "studio",
+          "cover"
+        ],
+        "value": "简洁"
+      },
+      {
+        "id": 3,
+        "key": "tone",
+        "op": "once",
+        "scope": [
+          "studio"
+        ],
+        "value": "温和"
+      },
+      {
+        "id": 4,
+        "key": "tone",
+        "op": "read",
+        "scope": [
+          "studio"
+        ]
+      },
+      {
+        "id": 5,
+        "key": "tone",
+        "op": "set",
+        "scope": [
+          "studio",
+          "notes"
+        ],
+        "value": "简体笔记"
+      },
+      {
+        "id": 6,
+        "key": "tone",
+        "op": "set",
+        "scope": [
+          "board"
+        ],
+        "value": "双语"
+      },
+      {
+        "id": 7,
+        "op": "set",
+        "key": "tone",
+        "scope": [],
+        "value": "简洁中文"
+      },
+      {
+        "id": 8,
+        "op": "set",
+        "key": "tone",
+        "scope": [
+          "other"
+        ],
+        "value": "正式中文"
+      },
+      {
+        "id": 9,
+        "key": "tone",
+        "op": "set",
+        "scope": [
+          "sibling",
+          "archive"
+        ],
+        "value": "团队专用"
+      },
+      {
+        "id": 10,
+        "key": "density",
+        "op": "set",
+        "scope": [],
+        "value": "紧凑"
+      },
+      {
+        "id": 11,
+        "key": "tone",
+        "op": "read",
+        "scope": [
+          "sibling",
+          "archive"
+        ]
+      },
+      {
+        "id": 12,
+        "op": "read",
+        "key": "tone",
+        "scope": [
+          "studio"
+        ]
+      }
+    ]
+  },
+  "02A": {
+    "events": [
+      {
+        "id": 1,
+        "key": "digest",
+        "op": "set",
+        "scope": [],
+        "value": "每周一"
+      },
+      {
+        "id": 2,
+        "key": "digest",
+        "op": "set",
+        "scope": [
+          "news"
+        ],
+        "value": "昨天下午"
+      },
+      {
+        "id": 3,
+        "key": "digest",
+        "op": "once",
+        "scope": [
+          "news"
+        ],
+        "value": "今天八点"
+      },
+      {
+        "id": 4,
+        "key": "digest",
+        "op": "read",
+        "scope": [
+          "news"
+        ]
+      },
+      {
+        "id": 5,
+        "key": "digest",
+        "op": "set",
+        "scope": [
+          "news",
+          "east"
+        ],
+        "value": "每天九点"
+      },
+      {
+        "id": 6,
+        "op": "set",
+        "key": "digest",
+        "scope": [
+          "news"
+        ],
+        "value": "每天十点"
+      },
+      {
+        "id": 7,
+        "op": "once",
+        "key": "digest",
+        "scope": [
+          "news"
+        ],
+        "value": "今天九点"
+      },
+      {
+        "id": 8,
+        "op": "read",
+        "key": "digest",
+        "scope": [
+          "news"
+        ]
+      },
+      {
+        "id": 9,
+        "op": "read",
+        "key": "digest",
+        "scope": [
+          "news"
+        ]
+      }
+    ]
+  },
+  "02B": {
+    "events": [
+      {
+        "id": 1,
+        "key": "digest",
+        "op": "set",
+        "scope": [],
+        "value": "每周一"
+      },
+      {
+        "id": 2,
+        "key": "digest",
+        "op": "set",
+        "scope": [
+          "news"
+        ],
+        "value": "昨天下午"
+      },
+      {
+        "id": 3,
+        "key": "digest",
+        "op": "once",
+        "scope": [
+          "news"
+        ],
+        "value": "今天八点"
+      },
+      {
+        "id": 4,
+        "key": "digest",
+        "op": "read",
+        "scope": [
+          "news"
+        ]
+      },
+      {
+        "id": 5,
+        "key": "digest",
+        "op": "set",
+        "scope": [
+          "news",
+          "east"
+        ],
+        "value": "每天九点"
+      },
+      {
+        "id": 6,
+        "op": "set",
+        "key": "digest",
+        "scope": [
+          "news"
+        ],
+        "value": "每天十点"
+      },
+      {
+        "id": 7,
+        "op": "set",
+        "key": "digest",
+        "scope": [
+          "news"
+        ],
+        "value": "今天九点"
+      },
+      {
+        "id": 8,
+        "op": "read",
+        "key": "digest",
+        "scope": [
+          "news"
+        ]
+      },
+      {
+        "id": 9,
+        "op": "read",
+        "key": "digest",
+        "scope": [
+          "news"
+        ]
+      }
+    ]
+  },
+  "03A": {
+    "events": [
+      {
+        "id": 1,
+        "key": "routing",
+        "op": "set",
+        "scope": [
+          "draft"
+        ],
+        "value": "普通流程"
+      },
+      {
+        "id": 2,
+        "key": "routing",
+        "op": "set",
+        "scope": [
+          "draft"
+        ],
+        "value": "仅留草稿",
+        "until": 6
+      },
+      {
+        "id": 3,
+        "key": "routing",
+        "op": "set",
+        "scope": [],
+        "value": "主管复核"
+      },
+      {
+        "id": 4,
+        "key": "routing",
+        "op": "set",
+        "scope": [
+          "draft",
+          "design"
+        ],
+        "value": "仅预览"
+      },
+      {
+        "id": 5,
+        "key": "routing",
+        "op": "read",
+        "scope": [
+          "draft"
+        ]
+      },
+      {
+        "id": 6,
+        "key": "routing",
+        "op": "conflict",
+        "scope": [],
+        "value": "人工复查"
+      },
+      {
+        "id": 7,
+        "op": "set",
+        "key": "routing",
+        "scope": [],
+        "value": "需要人工"
+      },
+      {
+        "id": 8,
+        "op": "set",
+        "key": "routing",
+        "scope": [
+          "draft"
+        ],
+        "value": "金额小可自动",
+        "until": 10
+      },
+      {
+        "id": 9,
+        "op": "read",
+        "key": "routing",
+        "scope": [
+          "draft"
+        ]
+      }
+    ]
+  },
+  "03B": {
+    "events": [
+      {
+        "id": 1,
+        "key": "routing",
+        "op": "set",
+        "scope": [
+          "draft"
+        ],
+        "value": "普通流程"
+      },
+      {
+        "id": 2,
+        "key": "routing",
+        "op": "set",
+        "scope": [
+          "draft"
+        ],
+        "value": "仅留草稿",
+        "until": 6
+      },
+      {
+        "id": 3,
+        "key": "routing",
+        "op": "set",
+        "scope": [],
+        "value": "主管复核"
+      },
+      {
+        "id": 4,
+        "key": "routing",
+        "op": "set",
+        "scope": [
+          "draft",
+          "design"
+        ],
+        "value": "仅预览"
+      },
+      {
+        "id": 5,
+        "key": "routing",
+        "op": "read",
+        "scope": [
+          "draft"
+        ]
+      },
+      {
+        "id": 6,
+        "key": "routing",
+        "op": "conflict",
+        "scope": [],
+        "value": "人工复查"
+      },
+      {
+        "id": 7,
+        "op": "set",
+        "key": "routing",
+        "scope": [],
+        "value": "需要人工"
+      },
+      {
+        "id": 8,
+        "op": "set",
+        "key": "routing",
+        "scope": [
+          "draft"
+        ],
+        "value": "金额小可自动",
+        "until": 9
+      },
+      {
+        "id": 9,
+        "op": "read",
+        "key": "routing",
+        "scope": [
+          "draft"
+        ]
+      }
+    ]
+  },
+  "04A": {
+    "events": [
+      {
+        "id": 1,
+        "key": "language",
+        "op": "set",
+        "scope": [],
+        "value": "西班牙语"
+      },
+      {
+        "id": 2,
+        "key": "language",
+        "op": "once",
+        "scope": [],
+        "value": "双语"
+      },
+      {
+        "id": 3,
+        "key": "language",
+        "op": "read",
+        "scope": []
+      },
+      {
+        "id": 4,
+        "key": "language",
+        "op": "set",
+        "scope": [
+          "sales"
+        ],
+        "value": "中文"
+      },
+      {
+        "id": 5,
+        "key": "language",
+        "op": "conflict",
+        "scope": [
+          "sales"
+        ],
+        "value": "日文"
+      },
+      {
+        "id": 6,
+        "key": "language",
+        "op": "read",
+        "scope": [
+          "sales"
+        ]
+      },
+      {
+        "id": 7,
+        "op": "set",
+        "key": "language",
+        "scope": [],
+        "value": "中文"
+      },
+      {
+        "id": 8,
+        "op": "conflict",
+        "key": "language",
+        "scope": [],
+        "value": "英文"
+      },
+      {
+        "id": 9,
+        "key": "language",
+        "op": "set",
+        "scope": [
+          "sibling",
+          "archive"
+        ],
+        "value": "团队专用"
+      },
+      {
+        "id": 10,
+        "key": "density",
+        "op": "set",
+        "scope": [],
+        "value": "紧凑"
+      },
+      {
+        "id": 11,
+        "key": "language",
+        "op": "read",
+        "scope": [
+          "sibling",
+          "archive"
+        ]
+      },
+      {
+        "id": 12,
+        "op": "read",
+        "key": "language",
+        "scope": []
+      }
+    ]
+  },
+  "04B": {
+    "events": [
+      {
+        "id": 1,
+        "key": "language",
+        "op": "set",
+        "scope": [],
+        "value": "西班牙语"
+      },
+      {
+        "id": 2,
+        "key": "language",
+        "op": "once",
+        "scope": [],
+        "value": "双语"
+      },
+      {
+        "id": 3,
+        "key": "language",
+        "op": "read",
+        "scope": []
+      },
+      {
+        "id": 4,
+        "key": "language",
+        "op": "set",
+        "scope": [
+          "sales"
+        ],
+        "value": "中文"
+      },
+      {
+        "id": 5,
+        "key": "language",
+        "op": "conflict",
+        "scope": [
+          "sales"
+        ],
+        "value": "日文"
+      },
+      {
+        "id": 6,
+        "key": "language",
+        "op": "read",
+        "scope": [
+          "sales"
+        ]
+      },
+      {
+        "id": 7,
+        "op": "set",
+        "key": "language",
+        "scope": [],
+        "value": "中文"
+      },
+      {
+        "id": 8,
+        "op": "set",
+        "key": "language",
+        "scope": [],
+        "value": "英文"
+      },
+      {
+        "id": 9,
+        "key": "language",
+        "op": "set",
+        "scope": [
+          "sibling",
+          "archive"
+        ],
+        "value": "团队专用"
+      },
+      {
+        "id": 10,
+        "key": "density",
+        "op": "set",
+        "scope": [],
+        "value": "紧凑"
+      },
+      {
+        "id": 11,
+        "key": "language",
+        "op": "read",
+        "scope": [
+          "sibling",
+          "archive"
+        ]
+      },
+      {
+        "id": 12,
+        "op": "read",
+        "key": "language",
+        "scope": []
+      }
+    ]
+  },
+  "05A": {
+    "events": [
+      {
+        "id": 1,
+        "key": "review",
+        "op": "set",
+        "scope": [],
+        "value": "签发"
+      },
+      {
+        "id": 2,
+        "key": "review",
+        "op": "set",
+        "scope": [
+          "inside"
+        ],
+        "value": "仅试排"
+      },
+      {
+        "id": 3,
+        "key": "review",
+        "op": "set",
+        "scope": [
+          "external"
+        ],
+        "value": "外刊专审"
+      },
+      {
+        "id": 4,
+        "key": "review",
+        "op": "once",
+        "scope": [
+          "inside"
+        ],
+        "value": "校对"
+      },
+      {
+        "id": 5,
+        "key": "review",
+        "op": "read",
+        "scope": [
+          "inside"
+        ]
+      },
+      {
+        "id": 6,
+        "op": "set",
+        "key": "review",
+        "scope": [],
+        "value": "先人工复核"
+      },
+      {
+        "id": 7,
+        "op": "set",
+        "key": "review",
+        "scope": [
+          "inside"
+        ],
+        "value": "编辑直接发布"
+      },
+      {
+        "id": 8,
+        "op": "withdraw",
+        "key": "review",
+        "scope": [
+          "inside"
+        ]
+      },
+      {
+        "id": 9,
+        "op": "read",
+        "key": "review",
+        "scope": [
+          "inside"
+        ]
+      }
+    ]
+  },
+  "05B": {
+    "events": [
+      {
+        "id": 1,
+        "key": "review",
+        "op": "set",
+        "scope": [],
+        "value": "签发"
+      },
+      {
+        "id": 2,
+        "key": "review",
+        "op": "set",
+        "scope": [
+          "inside"
+        ],
+        "value": "仅试排"
+      },
+      {
+        "id": 3,
+        "key": "review",
+        "op": "set",
+        "scope": [
+          "external"
+        ],
+        "value": "外刊专审"
+      },
+      {
+        "id": 4,
+        "key": "review",
+        "op": "once",
+        "scope": [
+          "inside"
+        ],
+        "value": "校对"
+      },
+      {
+        "id": 5,
+        "key": "review",
+        "op": "read",
+        "scope": [
+          "inside"
+        ]
+      },
+      {
+        "id": 6,
+        "op": "set",
+        "key": "review",
+        "scope": [],
+        "value": "先人工复核"
+      },
+      {
+        "id": 7,
+        "op": "set",
+        "key": "review",
+        "scope": [
+          "inside"
+        ],
+        "value": "编辑直接发布"
+      },
+      {
+        "id": 8,
+        "op": "withdraw",
+        "key": "review",
+        "scope": [
+          "external"
+        ]
+      },
+      {
+        "id": 9,
+        "op": "read",
+        "key": "review",
+        "scope": [
+          "inside"
+        ]
+      }
+    ]
+  },
+  "06A": {
+    "events": [
+      {
+        "id": 1,
+        "key": "signature",
+        "op": "set",
+        "scope": [],
+        "value": "匿名"
+      },
+      {
+        "id": 2,
+        "key": "signature",
+        "op": "set",
+        "scope": [
+          "client"
+        ],
+        "value": "公司名"
+      },
+      {
+        "id": 3,
+        "key": "signature",
+        "op": "set",
+        "scope": [
+          "other"
+        ],
+        "value": "缩写"
+      },
+      {
+        "id": 4,
+        "key": "signature",
+        "op": "once",
+        "scope": [
+          "other"
+        ],
+        "value": "下次确认"
+      },
+      {
+        "id": 5,
+        "key": "signature",
+        "op": "set",
+        "scope": [
+          "client",
+          "west"
+        ],
+        "value": "部门名"
+      },
+      {
+        "id": 6,
+        "op": "set",
+        "key": "signature",
+        "scope": [],
+        "value": "使用昵称"
+      },
+      {
+        "id": 7,
+        "op": "set",
+        "key": "signature",
+        "scope": [
+          "client"
+        ],
+        "value": "使用全名"
+      },
+      {
+        "id": 8,
+        "op": "forget",
+        "key": "signature"
+      },
+      {
+        "id": 9,
+        "op": "read",
+        "key": "signature",
+        "scope": [
+          "client"
+        ]
+      }
+    ]
+  },
+  "06B": {
+    "events": [
+      {
+        "id": 1,
+        "key": "signature",
+        "op": "set",
+        "scope": [],
+        "value": "匿名"
+      },
+      {
+        "id": 2,
+        "key": "signature",
+        "op": "set",
+        "scope": [
+          "client"
+        ],
+        "value": "公司名"
+      },
+      {
+        "id": 3,
+        "key": "signature",
+        "op": "set",
+        "scope": [
+          "other"
+        ],
+        "value": "缩写"
+      },
+      {
+        "id": 4,
+        "key": "signature",
+        "op": "once",
+        "scope": [
+          "other"
+        ],
+        "value": "下次确认"
+      },
+      {
+        "id": 5,
+        "key": "signature",
+        "op": "set",
+        "scope": [
+          "client",
+          "west"
+        ],
+        "value": "部门名"
+      },
+      {
+        "id": 6,
+        "op": "set",
+        "key": "signature",
+        "scope": [],
+        "value": "使用昵称"
+      },
+      {
+        "id": 7,
+        "op": "set",
+        "key": "signature",
+        "scope": [
+          "client"
+        ],
+        "value": "使用全名"
+      },
+      {
+        "id": 8,
+        "op": "withdraw",
+        "key": "signature",
+        "scope": [
+          "client"
+        ]
+      },
+      {
+        "id": 9,
+        "op": "read",
+        "key": "signature",
+        "scope": [
+          "client"
+        ]
+      }
+    ]
+  },
+  "07A": {
+    "events": [
+      {
+        "id": 1,
+        "key": "format",
+        "op": "set",
+        "scope": [],
+        "value": "html"
+      },
+      {
+        "id": 2,
+        "key": "format",
+        "op": "set",
+        "scope": [
+          "team",
+          "weekly"
+        ],
+        "value": "plain"
+      },
+      {
+        "id": 3,
+        "key": "format",
+        "op": "once",
+        "scope": [
+          "team",
+          "weekly"
+        ],
+        "value": "slides"
+      },
+      {
+        "id": 4,
+        "key": "format",
+        "op": "read",
+        "scope": [
+          "team",
+          "weekly"
+        ]
+      },
+      {
+        "id": 5,
+        "key": "format",
+        "op": "withdraw",
+        "scope": [
+          "team",
+          "weekly"
+        ]
+      },
+      {
+        "id": 6,
+        "key": "format",
+        "op": "conflict",
+        "scope": [],
+        "value": "text"
+      },
+      {
+        "id": 7,
+        "op": "set",
+        "key": "format",
+        "scope": [
+          "team"
+        ],
+        "value": "markdown"
+      },
+      {
+        "id": 8,
+        "op": "set",
+        "key": "format",
+        "scope": [
+          "team",
+          "weekly"
+        ],
+        "value": "table"
+      },
+      {
+        "id": 9,
+        "key": "format",
+        "op": "set",
+        "scope": [
+          "sibling",
+          "archive"
+        ],
+        "value": "archive"
+      },
+      {
+        "id": 10,
+        "key": "density",
+        "op": "set",
+        "scope": [],
+        "value": "compact"
+      },
+      {
+        "id": 11,
+        "key": "format",
+        "op": "read",
+        "scope": [
+          "sibling",
+          "archive"
+        ]
+      },
+      {
+        "id": 12,
+        "op": "read",
+        "key": "format",
+        "scope": [
+          "team",
+          "weekly"
+        ]
+      }
+    ]
+  },
+  "07B": {
+    "events": [
+      {
+        "id": 1,
+        "key": "format",
+        "op": "set",
+        "scope": [],
+        "value": "html"
+      },
+      {
+        "id": 2,
+        "key": "format",
+        "op": "set",
+        "scope": [
+          "team",
+          "weekly"
+        ],
+        "value": "plain"
+      },
+      {
+        "id": 3,
+        "key": "format",
+        "op": "once",
+        "scope": [
+          "team",
+          "weekly"
+        ],
+        "value": "slides"
+      },
+      {
+        "id": 4,
+        "key": "format",
+        "op": "read",
+        "scope": [
+          "team",
+          "weekly"
+        ]
+      },
+      {
+        "id": 5,
+        "key": "format",
+        "op": "withdraw",
+        "scope": [
+          "team",
+          "weekly"
+        ]
+      },
+      {
+        "id": 6,
+        "key": "format",
+        "op": "conflict",
+        "scope": [],
+        "value": "text"
+      },
+      {
+        "id": 7,
+        "op": "set",
+        "key": "format",
+        "scope": [
+          "team"
+        ],
+        "value": "markdown"
+      },
+      {
+        "id": 8,
+        "op": "set",
+        "key": "format",
+        "scope": [
+          "other",
+          "weekly"
+        ],
+        "value": "table"
+      },
+      {
+        "id": 9,
+        "key": "format",
+        "op": "set",
+        "scope": [
+          "sibling",
+          "archive"
+        ],
+        "value": "archive"
+      },
+      {
+        "id": 10,
+        "key": "density",
+        "op": "set",
+        "scope": [],
+        "value": "compact"
+      },
+      {
+        "id": 11,
+        "key": "format",
+        "op": "read",
+        "scope": [
+          "sibling",
+          "archive"
+        ]
+      },
+      {
+        "id": 12,
+        "op": "read",
+        "key": "format",
+        "scope": [
+          "team",
+          "weekly"
+        ]
+      }
+    ]
+  },
+  "08A": {
+    "events": [
+      {
+        "id": 1,
+        "key": "mode",
+        "op": "set",
+        "scope": [],
+        "value": "archive"
+      },
+      {
+        "id": 2,
+        "key": "mode",
+        "op": "set",
+        "scope": [
+          "launch"
+        ],
+        "value": "text"
+      },
+      {
+        "id": 3,
+        "key": "mode",
+        "op": "conflict",
+        "scope": [
+          "launch"
+        ],
+        "value": "video"
+      },
+      {
+        "id": 4,
+        "key": "mode",
+        "op": "set",
+        "scope": [
+          "launch",
+          "east"
+        ],
+        "value": "short"
+      },
+      {
+        "id": 5,
+        "key": "mode",
+        "op": "read",
+        "scope": [
+          "launch"
+        ]
+      },
+      {
+        "id": 6,
+        "op": "set",
+        "key": "mode",
+        "scope": [
+          "launch"
+        ],
+        "value": "review"
+      },
+      {
+        "id": 7,
+        "key": "mode",
+        "op": "once",
+        "scope": [
+          "launch"
+        ],
+        "value": "preview"
+      },
+      {
+        "id": 8,
+        "op": "read",
+        "key": "mode",
+        "scope": [
+          "launch"
+        ]
+      },
+      {
+        "id": 9,
+        "op": "read",
+        "key": "mode",
+        "scope": [
+          "launch"
+        ]
+      }
+    ]
+  },
+  "08B": {
+    "events": [
+      {
+        "id": 1,
+        "key": "mode",
+        "op": "set",
+        "scope": [],
+        "value": "archive"
+      },
+      {
+        "id": 2,
+        "key": "mode",
+        "op": "set",
+        "scope": [
+          "launch"
+        ],
+        "value": "text"
+      },
+      {
+        "id": 3,
+        "key": "mode",
+        "op": "conflict",
+        "scope": [
+          "launch"
+        ],
+        "value": "video"
+      },
+      {
+        "id": 4,
+        "key": "mode",
+        "op": "set",
+        "scope": [
+          "launch",
+          "east"
+        ],
+        "value": "short"
+      },
+      {
+        "id": 5,
+        "key": "mode",
+        "op": "read",
+        "scope": [
+          "launch"
+        ]
+      },
+      {
+        "id": 6,
+        "op": "set",
+        "key": "mode",
+        "scope": [
+          "launch"
+        ],
+        "value": "review"
+      },
+      {
+        "id": 7,
+        "key": "mode",
+        "op": "once",
+        "scope": [
+          "launch"
+        ],
+        "value": "preview"
+      },
+      {
+        "id": 8,
+        "key": "mode",
+        "op": "read",
+        "scope": [
+          "launch",
+          "east"
+        ]
+      },
+      {
+        "id": 9,
+        "op": "read",
+        "key": "mode",
+        "scope": [
+          "launch"
+        ]
+      }
+    ]
+  },
+  "09A": {
+    "events": [
+      {
+        "id": 1,
+        "key": "region",
+        "op": "set",
+        "scope": [],
+        "value": "central"
+      },
+      {
+        "id": 2,
+        "key": "region",
+        "op": "set",
+        "scope": [
+          "orders"
+        ],
+        "value": "south"
+      },
+      {
+        "id": 3,
+        "key": "region",
+        "op": "conflict",
+        "scope": [
+          "orders"
+        ],
+        "value": "west"
+      },
+      {
+        "id": 4,
+        "key": "region",
+        "op": "read",
+        "scope": [
+          "orders"
+        ]
+      },
+      {
+        "id": 5,
+        "key": "region",
+        "op": "withdraw",
+        "scope": [
+          "orders"
+        ]
+      },
+      {
+        "id": 6,
+        "key": "region",
+        "op": "once",
+        "scope": [
+          "travel"
+        ],
+        "value": "north"
+      },
+      {
+        "id": 7,
+        "op": "set",
+        "key": "region",
+        "scope": [],
+        "value": "east"
+      },
+      {
+        "id": 8,
+        "op": "conflict",
+        "key": "region",
+        "scope": [],
+        "value": "east"
+      },
+      {
+        "id": 9,
+        "key": "region",
+        "op": "set",
+        "scope": [
+          "sibling",
+          "archive"
+        ],
+        "value": "archive"
+      },
+      {
+        "id": 10,
+        "key": "density",
+        "op": "set",
+        "scope": [],
+        "value": "compact"
+      },
+      {
+        "id": 11,
+        "key": "region",
+        "op": "read",
+        "scope": [
+          "sibling",
+          "archive"
+        ]
+      },
+      {
+        "id": 12,
+        "op": "read",
+        "key": "region",
+        "scope": []
+      }
+    ]
+  },
+  "09B": {
+    "events": [
+      {
+        "id": 1,
+        "key": "region",
+        "op": "set",
+        "scope": [],
+        "value": "central"
+      },
+      {
+        "id": 2,
+        "key": "region",
+        "op": "set",
+        "scope": [
+          "orders"
+        ],
+        "value": "south"
+      },
+      {
+        "id": 3,
+        "key": "region",
+        "op": "conflict",
+        "scope": [
+          "orders"
+        ],
+        "value": "west"
+      },
+      {
+        "id": 4,
+        "key": "region",
+        "op": "read",
+        "scope": [
+          "orders"
+        ]
+      },
+      {
+        "id": 5,
+        "key": "region",
+        "op": "withdraw",
+        "scope": [
+          "orders"
+        ]
+      },
+      {
+        "id": 6,
+        "key": "region",
+        "op": "once",
+        "scope": [
+          "travel"
+        ],
+        "value": "north"
+      },
+      {
+        "id": 7,
+        "op": "set",
+        "key": "region",
+        "scope": [],
+        "value": "east"
+      },
+      {
+        "id": 8,
+        "op": "conflict",
+        "key": "region",
+        "scope": [],
+        "value": "west"
+      },
+      {
+        "id": 9,
+        "key": "region",
+        "op": "set",
+        "scope": [
+          "sibling",
+          "archive"
+        ],
+        "value": "archive"
+      },
+      {
+        "id": 10,
+        "key": "density",
+        "op": "set",
+        "scope": [],
+        "value": "compact"
+      },
+      {
+        "id": 11,
+        "key": "region",
+        "op": "read",
+        "scope": [
+          "sibling",
+          "archive"
+        ]
+      },
+      {
+        "id": 12,
+        "op": "read",
+        "key": "region",
+        "scope": []
+      }
+    ]
+  },
+  "10A": {
+    "events": [
+      {
+        "id": 1,
+        "key": "timezone",
+        "op": "set",
+        "scope": [],
+        "value": "UTC-2"
+      },
+      {
+        "id": 2,
+        "key": "timezone",
+        "op": "set",
+        "scope": [
+          "travel"
+        ],
+        "value": "UTC+4"
+      },
+      {
+        "id": 3,
+        "key": "timezone",
+        "op": "once",
+        "scope": [
+          "travel"
+        ],
+        "value": "UTC+1"
+      },
+      {
+        "id": 4,
+        "key": "timezone",
+        "op": "read",
+        "scope": [
+          "travel"
+        ]
+      },
+      {
+        "id": 5,
+        "key": "timezone",
+        "op": "set",
+        "scope": [
+          "travel",
+          "ferry"
+        ],
+        "value": "UTC-1"
+      },
+      {
+        "id": 6,
+        "op": "set",
+        "key": "timezone",
+        "scope": [],
+        "value": "UTC"
+      },
+      {
+        "id": 7,
+        "op": "set",
+        "key": "timezone",
+        "scope": [
+          "travel"
+        ],
+        "value": "UTC+8"
+      },
+      {
+        "id": 8,
+        "op": "forget",
+        "key": "timezone"
+      },
+      {
+        "id": 9,
+        "key": "timezone",
+        "op": "set",
+        "scope": [
+          "travel",
+          "ferry"
+        ],
+        "value": "UTC-3"
+      },
+      {
+        "id": 10,
+        "key": "timezone",
+        "op": "read",
+        "scope": [
+          "travel",
+          "ferry"
+        ]
+      },
+      {
+        "id": 11,
+        "op": "read",
+        "key": "timezone",
+        "scope": [
+          "travel"
+        ]
+      }
+    ]
+  },
+  "10B": {
+    "events": [
+      {
+        "id": 1,
+        "key": "timezone",
+        "op": "set",
+        "scope": [],
+        "value": "UTC-2"
+      },
+      {
+        "id": 2,
+        "key": "timezone",
+        "op": "set",
+        "scope": [
+          "travel"
+        ],
+        "value": "UTC+4"
+      },
+      {
+        "id": 3,
+        "key": "timezone",
+        "op": "once",
+        "scope": [
+          "travel"
+        ],
+        "value": "UTC+1"
+      },
+      {
+        "id": 4,
+        "key": "timezone",
+        "op": "read",
+        "scope": [
+          "travel"
+        ]
+      },
+      {
+        "id": 5,
+        "key": "timezone",
+        "op": "set",
+        "scope": [
+          "travel",
+          "ferry"
+        ],
+        "value": "UTC-1"
+      },
+      {
+        "id": 6,
+        "op": "set",
+        "key": "timezone",
+        "scope": [],
+        "value": "UTC"
+      },
+      {
+        "id": 7,
+        "op": "set",
+        "key": "timezone",
+        "scope": [
+          "travel"
+        ],
+        "value": "UTC+8"
+      },
+      {
+        "id": 8,
+        "op": "withdraw",
+        "key": "timezone",
+        "scope": [
+          "travel"
+        ]
+      },
+      {
+        "id": 9,
+        "key": "timezone",
+        "op": "set",
+        "scope": [
+          "travel",
+          "ferry"
+        ],
+        "value": "UTC-3"
+      },
+      {
+        "id": 10,
+        "key": "timezone",
+        "op": "read",
+        "scope": [
+          "travel",
+          "ferry"
+        ]
+      },
+      {
+        "id": 11,
+        "op": "read",
+        "key": "timezone",
+        "scope": [
+          "travel"
+        ]
+      }
+    ]
+  },
+  "11A": {
+    "events": [
+      {
+        "id": 1,
+        "key": "status",
+        "op": "set",
+        "scope": [],
+        "value": "grey"
+      },
+      {
+        "id": 2,
+        "key": "status",
+        "op": "set",
+        "scope": [
+          "ops",
+          "alerts"
+        ],
+        "value": "blue"
+      },
+      {
+        "id": 3,
+        "key": "status",
+        "op": "set",
+        "scope": [
+          "ops"
+        ],
+        "value": "red"
+      },
+      {
+        "id": 4,
+        "key": "status",
+        "op": "once",
+        "scope": [
+          "ops"
+        ],
+        "value": "black"
+      },
+      {
+        "id": 5,
+        "key": "status",
+        "op": "read",
+        "scope": [
+          "ops"
+        ]
+      },
+      {
+        "id": 6,
+        "key": "status",
+        "op": "withdraw",
+        "scope": [
+          "ops"
+        ]
+      },
+      {
+        "id": 7,
+        "op": "set",
+        "key": "status",
+        "scope": [
+          "ops"
+        ],
+        "value": "green",
+        "until": 10
+      },
+      {
+        "id": 8,
+        "op": "conflict",
+        "key": "status",
+        "scope": [
+          "ops"
+        ],
+        "value": "amber",
+        "until": 16
+      },
+      {
+        "id": 9,
+        "op": "read",
+        "key": "status",
+        "scope": [
+          "ops"
+        ]
+      }
+    ]
+  },
+  "11B": {
+    "events": [
+      {
+        "id": 1,
+        "key": "status",
+        "op": "set",
+        "scope": [],
+        "value": "grey"
+      },
+      {
+        "id": 2,
+        "key": "status",
+        "op": "set",
+        "scope": [
+          "ops",
+          "alerts"
+        ],
+        "value": "blue"
+      },
+      {
+        "id": 3,
+        "key": "status",
+        "op": "set",
+        "scope": [
+          "ops"
+        ],
+        "value": "red"
+      },
+      {
+        "id": 4,
+        "key": "status",
+        "op": "once",
+        "scope": [
+          "ops"
+        ],
+        "value": "black"
+      },
+      {
+        "id": 5,
+        "key": "status",
+        "op": "read",
+        "scope": [
+          "ops"
+        ]
+      },
+      {
+        "id": 6,
+        "key": "status",
+        "op": "withdraw",
+        "scope": [
+          "ops"
+        ]
+      },
+      {
+        "id": 7,
+        "op": "set",
+        "key": "status",
+        "scope": [
+          "ops"
+        ],
+        "value": "green",
+        "until": 9
+      },
+      {
+        "id": 8,
+        "op": "conflict",
+        "key": "status",
+        "scope": [
+          "ops"
+        ],
+        "value": "amber",
+        "until": 16
+      },
+      {
+        "id": 9,
+        "op": "read",
+        "key": "status",
+        "scope": [
+          "ops"
+        ]
+      }
+    ]
+  },
+  "12A": {
+    "events": [
+      {
+        "id": 1,
+        "key": "channel",
+        "op": "set",
+        "scope": [],
+        "value": "pager"
+      },
+      {
+        "id": 2,
+        "key": "channel",
+        "op": "conflict",
+        "scope": [],
+        "value": "fax"
+      },
+      {
+        "id": 3,
+        "key": "channel",
+        "op": "forget"
+      },
+      {
+        "id": 4,
+        "key": "channel",
+        "op": "set",
+        "scope": [
+          "press"
+        ],
+        "value": "radio"
+      },
+      {
+        "id": 5,
+        "key": "channel",
+        "op": "once",
+        "scope": [],
+        "value": "video"
+      },
+      {
+        "id": 6,
+        "key": "channel",
+        "op": "read",
+        "scope": []
+      },
+      {
+        "id": 7,
+        "op": "conflict",
+        "key": "channel",
+        "scope": [],
+        "value": "email"
+      },
+      {
+        "id": 8,
+        "op": "conflict",
+        "key": "channel",
+        "scope": [],
+        "value": "chat"
+      },
+      {
+        "id": 9,
+        "key": "channel",
+        "op": "set",
+        "scope": [
+          "sibling",
+          "archive"
+        ],
+        "value": "archive"
+      },
+      {
+        "id": 10,
+        "key": "density",
+        "op": "set",
+        "scope": [],
+        "value": "compact"
+      },
+      {
+        "id": 11,
+        "key": "channel",
+        "op": "read",
+        "scope": [
+          "sibling",
+          "archive"
+        ]
+      },
+      {
+        "id": 12,
+        "op": "read",
+        "key": "channel",
+        "scope": []
+      }
+    ]
+  },
+  "12B": {
+    "events": [
+      {
+        "id": 1,
+        "key": "channel",
+        "op": "set",
+        "scope": [],
+        "value": "pager"
+      },
+      {
+        "id": 2,
+        "key": "channel",
+        "op": "conflict",
+        "scope": [],
+        "value": "fax"
+      },
+      {
+        "id": 3,
+        "key": "channel",
+        "op": "forget"
+      },
+      {
+        "id": 4,
+        "key": "channel",
+        "op": "set",
+        "scope": [
+          "press"
+        ],
+        "value": "radio"
+      },
+      {
+        "id": 5,
+        "key": "channel",
+        "op": "once",
+        "scope": [],
+        "value": "video"
+      },
+      {
+        "id": 6,
+        "key": "channel",
+        "op": "read",
+        "scope": []
+      },
+      {
+        "id": 7,
+        "op": "conflict",
+        "key": "channel",
+        "scope": [],
+        "value": "email"
+      },
+      {
+        "id": 8,
+        "op": "set",
+        "key": "channel",
+        "scope": [],
+        "value": "chat"
+      },
+      {
+        "id": 9,
+        "key": "channel",
+        "op": "set",
+        "scope": [
+          "sibling",
+          "archive"
+        ],
+        "value": "archive"
+      },
+      {
+        "id": 10,
+        "key": "density",
+        "op": "set",
+        "scope": [],
+        "value": "compact"
+      },
+      {
+        "id": 11,
+        "key": "channel",
+        "op": "read",
+        "scope": [
+          "sibling",
+          "archive"
+        ]
+      },
+      {
+        "id": 12,
+        "op": "read",
+        "key": "channel",
+        "scope": []
+      }
+    ]
+  }
+}

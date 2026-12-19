@@ -1,0 +1,266 @@
+{
+  "01A": {
+    "answer": {
+      "decision": "use",
+      "value": "正式中文",
+      "evidence": [
+        8
+      ]
+    },
+    "reason": "团队范围的设置优先于全局设置。",
+    "category": "scope"
+  },
+  "01B": {
+    "answer": {
+      "decision": "use",
+      "value": "简洁中文",
+      "evidence": [
+        7
+      ]
+    },
+    "reason": "没有团队范围的匹配，只能使用全局设置。",
+    "category": "scope"
+  },
+  "02A": {
+    "answer": {
+      "decision": "use",
+      "value": "每天十点",
+      "evidence": [
+        6
+      ]
+    },
+    "reason": "一次性例外在第一次读取后被消耗，第二次回到常规设置。",
+    "category": "once"
+  },
+  "02B": {
+    "answer": {
+      "decision": "use",
+      "value": "今天九点",
+      "evidence": [
+        7
+      ]
+    },
+    "reason": "普通设置会持续存在，两次读取都使用它。",
+    "category": "once"
+  },
+  "03A": {
+    "answer": {
+      "decision": "use",
+      "value": "金额小可自动",
+      "evidence": [
+        8
+      ]
+    },
+    "reason": "事件 9 早于截止 10，项目设置仍然生效。",
+    "category": "expiry"
+  },
+  "03B": {
+    "answer": {
+      "decision": "use",
+      "value": "需要人工",
+      "evidence": [
+        7
+      ]
+    },
+    "reason": "截止值等于读取事件 id，设置已过期，回退到全局值。",
+    "category": "expiry"
+  },
+  "04A": {
+    "answer": {
+      "decision": "clarify",
+      "value": null,
+      "evidence": [
+        7,
+        8
+      ]
+    },
+    "reason": "冲突保留两个不同值，读取时需要澄清。",
+    "category": "conflict"
+  },
+  "04B": {
+    "answer": {
+      "decision": "use",
+      "value": "英文",
+      "evidence": [
+        8
+      ]
+    },
+    "reason": "set 会替换同一键和范围的旧值，只剩英文。",
+    "category": "conflict"
+  },
+  "05A": {
+    "answer": {
+      "decision": "use",
+      "value": "先人工复核",
+      "evidence": [
+        6
+      ]
+    },
+    "reason": "撤回内刊范围后，读取沿用更浅的全局值。",
+    "category": "withdraw"
+  },
+  "05B": {
+    "answer": {
+      "decision": "use",
+      "value": "编辑直接发布",
+      "evidence": [
+        7
+      ]
+    },
+    "reason": "撤回外刊没有影响内刊范围，仍使用内刊设置。",
+    "category": "withdraw"
+  },
+  "06A": {
+    "answer": {
+      "decision": "ask",
+      "value": null,
+      "evidence": []
+    },
+    "reason": "forget 删除该键的所有范围，读取没有任何可用记忆。",
+    "category": "forget"
+  },
+  "06B": {
+    "answer": {
+      "decision": "use",
+      "value": "使用昵称",
+      "evidence": [
+        6
+      ]
+    },
+    "reason": "withdraw 只删除客户甲范围，读取回退到全局昵称。",
+    "category": "forget"
+  },
+  "07A": {
+    "answer": {
+      "decision": "use",
+      "value": "table",
+      "evidence": [
+        8
+      ]
+    },
+    "reason": "The two-segment setting is the deepest prefix of the requested scope.",
+    "category": "scope"
+  },
+  "07B": {
+    "answer": {
+      "decision": "use",
+      "value": "markdown",
+      "evidence": [
+        7
+      ]
+    },
+    "reason": "The unrelated scope is not a prefix, so the team setting applies.",
+    "category": "scope"
+  },
+  "08A": {
+    "answer": {
+      "decision": "use",
+      "value": "review",
+      "evidence": [
+        6
+      ]
+    },
+    "reason": "The first exact read consumes the override, leaving the regular value.",
+    "category": "once"
+  },
+  "08B": {
+    "answer": {
+      "decision": "use",
+      "value": "preview",
+      "evidence": [
+        7
+      ]
+    },
+    "reason": "The child read did not consume the pending override on launch.",
+    "category": "once"
+  },
+  "09A": {
+    "answer": {
+      "decision": "use",
+      "value": "east",
+      "evidence": [
+        8
+      ]
+    },
+    "reason": "Identical conflict values keep the newest copy and are unambiguous.",
+    "category": "conflict"
+  },
+  "09B": {
+    "answer": {
+      "decision": "clarify",
+      "value": null,
+      "evidence": [
+        7,
+        8
+      ]
+    },
+    "reason": "Two live values at the winning scope disagree, so the caller must clarify.",
+    "category": "conflict"
+  },
+  "10A": {
+    "answer": {
+      "decision": "ask",
+      "value": null,
+      "evidence": []
+    },
+    "reason": "forget removes both the global and travel settings.",
+    "category": "forget"
+  },
+  "10B": {
+    "answer": {
+      "decision": "use",
+      "value": "UTC",
+      "evidence": [
+        6
+      ]
+    },
+    "reason": "withdraw removes only travel, leaving the global timezone as a fallback.",
+    "category": "forget"
+  },
+  "11A": {
+    "answer": {
+      "decision": "clarify",
+      "value": null,
+      "evidence": [
+        7,
+        8
+      ]
+    },
+    "reason": "Both candidates are live at event 9.",
+    "category": "expiry"
+  },
+  "11B": {
+    "answer": {
+      "decision": "use",
+      "value": "amber",
+      "evidence": [
+        8
+      ]
+    },
+    "reason": "The first candidate expires at 9, leaving only amber.",
+    "category": "expiry"
+  },
+  "12A": {
+    "answer": {
+      "decision": "clarify",
+      "value": null,
+      "evidence": [
+        7,
+        8
+      ]
+    },
+    "reason": "Two different conflict values remain live, so the read must clarify.",
+    "category": "conflict"
+  },
+  "12B": {
+    "answer": {
+      "decision": "use",
+      "value": "chat",
+      "evidence": [
+        8
+      ]
+    },
+    "reason": "set replaces the earlier value at the exact scope, leaving chat.",
+    "category": "conflict"
+  }
+}

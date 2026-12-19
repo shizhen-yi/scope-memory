@@ -1,0 +1,4 @@
+interface:
+  display_name: "Scope Memory"
+  short_description: "Resolve scoped preferences and forget outdated settings"
+  default_prompt: "Use $scope-memory to check which preference applies here and show the evidence."
