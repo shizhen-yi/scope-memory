@@ -10,7 +10,7 @@
 **[以后都改](https://shizhen-yi.github.io/shizhen-yi/scope-memory/?lang=zh&mode=set&step=3)** → 工作室以后用英文，新闻组仍用中文。<br>
 **[忘记后重启](https://shizhen-yi.github.io/shizhen-yi/scope-memory/?lang=zh&step=7)** → 新进程返回 `ask`，偏好和依据编号都为空。
 
-[这句话该记住吗？](eval/intent/README.md#中文) 给助手 16 条中英文消息，看看它会提议修改哪些偏好。把答案交给离线评分器，查出哪份周报会因此用错语言。
+[这句话该记住吗？](https://shizhen-yi.github.io/shizhen-yi/scope-memory/?lang=zh#intent) 打开手写样例，看看为什么把“只用这一次”记成长期偏好，要到第二份周报才会出错。也可以下载 16 条中英文消息，核对自己的助手。[离线评分方法](eval/intent/README.md#中文)
 
 ## 先跑一个例子
 

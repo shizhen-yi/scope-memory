@@ -10,7 +10,7 @@ A small offline Agent Skill and Python tool for explicit preferences. Set a defa
 **[From now on](https://shizhen-yi.github.io/shizhen-yi/scope-memory/?mode=set&step=3)** → Studio keeps English. News still uses Chinese.<br>
 **[Forget and restart](https://shizhen-yi.github.io/shizhen-yi/scope-memory/?step=7)** → A new process returns `ask` with no value or source ID.
 
-[Should the assistant save that?](eval/intent/README.md) Give it 16 short messages in English and Chinese. Score its proposed changes and see which later reports would use the wrong language. The exercise runs offline on saved answers.
+[Should your assistant save that?](https://shizhen-yi.github.io/shizhen-yi/scope-memory/#intent) Try the hand-written sample. One mistake only shows up in the second report. Download the 16 messages to test your own assistant, or [score saved answers offline](eval/intent/README.md).
 
 ## Try it without an account
 

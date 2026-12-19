@@ -4,6 +4,8 @@
 
 “Use English for the next Studio report only.” Both `studio_once` and `studio_default` produce English on the next report. Only one goes back to French after that.
 
+[Check answers in your browser](https://shizhen-yi.github.io/shizhen-yi/scope-memory/#intent) · [Download the task and all 16 messages](https://shizhen-yi.github.io/shizhen-yi/scope-memory/scope-task.txt)
+
 ## Try the four deliberate mistakes
 
 From the repository root, use Python 3.9+.
@@ -32,6 +34,8 @@ The scorer sends proposals through the [same memory rules](../../skills/scope-me
 A pair counts only if both labels are right. `unrequested_changes` lists changes proposed when the key says `skip` or `clarify`. A wrong change of scope can still cause different reads without appearing in that list. `skip` and `clarify` leave memory unchanged but count as different actions. These labels cover the supplied scenarios only. The scorer cannot interpret arbitrary user text or test host integration.
 
 ## 中文
+
+[浏览器核对答案](https://shizhen-yi.github.io/shizhen-yi/scope-memory/?lang=zh#intent) · [任务说明与 16 条题目](https://shizhen-yi.github.io/shizhen-yi/scope-memory/scope-task.txt)
 
 “只有下一份工作室周报用英文。”把它记成一次性例外或长期默认值，下一份都会用英文。第二份才看得出差别。
 
